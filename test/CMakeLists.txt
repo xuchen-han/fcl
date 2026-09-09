@@ -40,6 +40,7 @@ set(tests
     test_fcl_capsule_capsule.cpp
     test_fcl_cylinder_half_space.cpp
     test_fcl_collision.cpp
+    test_fcl_collision_object.cpp
     test_fcl_constant_eps.cpp
     test_fcl_distance.cpp
     test_fcl_frontlist.cpp
@@ -70,7 +71,8 @@ macro(add_fcl_test test_file_name)
   get_filename_component(test_name ${ARGV} NAME_WE)
   add_executable(${test_name} ${ARGV})
   target_link_libraries(${test_name} fcl test_fcl_utility GTest::gtest_main)
-  gtest_discover_tests(${test_name})
+  gtest_discover_tests(${test_name} DISCOVERY_TIMEOUT 20)
+  # Note: gtest_discovery defaults to five seconds which occasionally times out.
 endmacro(add_fcl_test)
 
 # configure location of resources
